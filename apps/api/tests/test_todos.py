@@ -46,6 +46,12 @@ def test_an_empty_title_is_refused(client: TestClient) -> None:
     assert res.status_code == 422
 
 
+def test_a_whitespace_only_title_is_refused(client: TestClient) -> None:
+    # Blank is empty for a person: a todo of spaces is invisible in the list, so it is not created.
+    res = client.post("/api/todos", json={"title": "   \n\t"})
+    assert res.status_code == 422
+
+
 def test_an_over_long_title_is_refused(client: TestClient) -> None:
     res = client.post("/api/todos", json={"title": "x" * 201})
     assert res.status_code == 422

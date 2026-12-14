@@ -10,7 +10,7 @@ from datetime import datetime
 
 from db.accessors.todo import create_todo, list_todos
 from fastapi import APIRouter, Depends, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ._session import get_session
@@ -19,9 +19,16 @@ router = APIRouter()
 
 
 class TodoCreate(BaseModel):
-    """A new todo: one line of text, blank refused."""
+    """A new todo: one line of text, blank refused — whitespace only is blank for a person."""
 
     title: str = Field(min_length=1, max_length=200)
+
+    @field_validator("title")
+    @classmethod
+    def not_blank(cls, value: str) -> str:
+        if value.strip() == "":
+            raise ValueError("blank")
+        return value
 
 
 class TodoOut(BaseModel):
