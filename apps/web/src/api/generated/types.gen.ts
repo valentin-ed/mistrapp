@@ -51,7 +51,7 @@ export type HealthResponse = {
 /**
  * TodoCreate
  *
- * A new todo: one line of text, blank refused.
+ * A new todo: one line of text, blank refused — whitespace only is blank for a person.
  */
 export type TodoCreate = {
     /**

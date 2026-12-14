@@ -79,7 +79,7 @@
         "type": "object"
       },
       "TodoCreate": {
-        "description": "A new todo: one line of text, blank refused.",
+        "description": "A new todo: one line of text, blank refused \u2014 whitespace only is blank for a person.",
         "properties": {
           "title": {
             "maxLength": 200,
