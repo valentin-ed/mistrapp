@@ -60,3 +60,14 @@ exclude = ["apps/web"]
 "mistralai-capabilities-deployment-apps" = false
 "mistralai-capabilities-base-core" = false
 "mistralai-capabilities-backend-fastapi" = false
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=1.2",
+]
+
+# The async suites (db contract tests, api hooks tests) are plain `async def` without per-test
+# asyncio marks, so they need pytest-asyncio's auto mode; strict (the default) refuses them.
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
